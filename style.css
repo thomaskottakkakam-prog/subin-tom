@@ -1,0 +1,1981 @@
+/* ==========================================================================
+   BioQuest Style Sheet - Class 12 Biomolecules Portal
+   ========================================================================== */
+
+/* --- Theme Tokens & Reset --- */
+:root {
+    --bg-dark: #0b0f19;
+    --bg-card: rgba(17, 24, 39, 0.7);
+    --bg-card-hover: rgba(31, 41, 55, 0.85);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.15);
+    
+    /* Vibrant Glow Accents */
+    --color-carb: #f59e0b;       /* Amber */
+    --color-carb-glow: rgba(245, 158, 11, 0.2);
+    --color-protein: #06b6d4;    /* Cyan */
+    --color-protein-glow: rgba(6, 182, 212, 0.2);
+    --color-nucleic: #a855f7;    /* Purple */
+    --color-nucleic-glow: rgba(168, 85, 247, 0.2);
+    --color-vitamin: #10b981;    /* Emerald */
+    --color-vitamin-glow: rgba(16, 185, 129, 0.2);
+    
+    --color-text-main: #f3f4f6;
+    --color-text-muted: #9ca3af;
+    --color-gold: #fbbf24;
+    --color-neon: #38bdf8;
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --glass-blur: blur(12px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--color-text-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Premium Background Glows --- */
+.molecular-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(15, 23, 42, 0.8) 0%, rgba(9, 11, 20, 0.95) 100%),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 100% 100%, 40px 40px;
+    opacity: 0.9;
+}
+
+.glow-bg {
+    position: fixed;
+    width: 40vw;
+    height: 40vw;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.25;
+    pointer-events: none;
+    animation: pulseGlow 15s infinite alternate;
+}
+
+.glow-carb {
+    background: radial-gradient(circle, var(--color-carb) 0%, transparent 70%);
+    top: -10%;
+    right: 10%;
+}
+
+.glow-protein {
+    background: radial-gradient(circle, var(--color-protein) 0%, transparent 70%);
+    bottom: -10%;
+    left: 10%;
+    animation-delay: 3s;
+}
+
+.glow-nucleic {
+    background: radial-gradient(circle, var(--color-nucleic) 0%, transparent 70%);
+    top: 50%;
+    right: -10%;
+    animation-delay: 6s;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.2; }
+    100% { transform: scale(1.15) translate(3%, 5%); opacity: 0.3; }
+}
+
+/* --- Layout --- */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 280px;
+    background-color: rgba(10, 15, 30, 0.85);
+    border-right: 1px solid var(--border-color);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    backdrop-filter: var(--glass-blur);
+    position: fixed;
+    height: 100vh;
+    z-index: 10;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--color-protein), var(--color-nucleic));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.logo-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.logo-text h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: white;
+}
+
+.logo-text h1 span {
+    color: var(--color-protein);
+}
+
+.sub-logo {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--color-text-muted);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition-smooth);
+}
+
+.nav-btn i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.nav-btn:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(3px);
+}
+
+.nav-btn.active {
+    color: white;
+    background: linear-gradient(90deg, rgba(6, 182, 212, 0.15) 0%, rgba(168, 85, 247, 0.05) 100%);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.1);
+}
+
+.nav-btn.active i {
+    color: var(--color-protein);
+    filter: drop-shadow(0 0 5px var(--color-protein));
+}
+
+.sidebar-footer {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+/* --- Main Content Section --- */
+.main-content {
+    margin-left: 280px;
+    flex-grow: 1;
+    padding: 2rem 3rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-title h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.25rem;
+}
+
+.header-title p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.header-stats {
+    display: flex;
+    gap: 1rem;
+}
+
+.stat-badge {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    backdrop-filter: var(--glass-blur);
+}
+
+.stat-badge strong {
+    color: white;
+}
+
+.text-gold {
+    color: var(--color-gold);
+}
+
+.text-neon {
+    color: var(--color-neon);
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.5));
+}
+
+.content-wrapper {
+    flex-grow: 1;
+    position: relative;
+}
+
+/* --- Global Cards --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.75rem;
+    backdrop-filter: var(--glass-blur);
+    transition: var(--transition-smooth);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-protein), var(--color-nucleic));
+    color: white;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-color);
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-hover);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* --- Toast Notifications --- */
+.toast-container {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.toast {
+    background-color: rgba(17, 24, 39, 0.95);
+    border-left: 4px solid var(--color-protein);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    min-width: 300px;
+    transform: translateX(120%);
+    animation: slideIn 0.35s forwards cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: var(--glass-blur);
+}
+
+.toast.success {
+    border-left-color: var(--color-vitamin);
+}
+
+.toast.error {
+    border-left-color: #ef4444;
+}
+
+.toast i {
+    font-size: 1.2rem;
+}
+
+.toast.success i { color: var(--color-vitamin); }
+.toast.error i { color: #ef4444; }
+.toast.info i { color: var(--color-protein); }
+
+.toast-content {
+    font-size: 0.85rem;
+}
+
+@keyframes slideIn {
+    to { transform: translateX(0); }
+}
+
+/* --- Tabs Display Logic --- */
+.tab-content {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.tab-content.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   1. DASHBOARD MODULE
+   ========================================================================== */
+.hero-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.6) 100%);
+    border: 1px solid var(--border-hover);
+    margin-bottom: 3rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 60%;
+    z-index: 1;
+}
+
+.hero-content h3 {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(90deg, #ffffff, var(--color-protein));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* DNA Helix Animation */
+.dna-helix {
+    position: relative;
+    width: 120px;
+    height: 180px;
+    margin-right: 2rem;
+    transform: rotate(15deg);
+}
+
+.strand {
+    position: absolute;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    border-radius: 3px;
+    animation: waveStrand 4s infinite linear;
+}
+
+.strand.s1 {
+    left: 20px;
+    background: linear-gradient(to bottom, var(--color-protein), var(--color-nucleic));
+    animation-delay: -2s;
+}
+
+.strand.s2 {
+    right: 20px;
+    background: linear-gradient(to bottom, var(--color-nucleic), var(--color-protein));
+}
+
+.dna-helix .bar {
+    position: absolute;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    left: 23px;
+    width: 74px;
+    animation: rotateBar 4s infinite linear;
+}
+
+.dna-helix .b1 { top: 20%; animation-delay: -0.8s; }
+.dna-helix .b2 { top: 35%; animation-delay: -1.6s; }
+.dna-helix .b3 { top: 50%; animation-delay: -2.4s; }
+.dna-helix .b4 { top: 65%; animation-delay: -3.2s; }
+.dna-helix .b5 { top: 80%; animation-delay: -4s; }
+
+@keyframes waveStrand {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(-1) translateX(68px); }
+}
+
+@keyframes rotateBar {
+    0%, 100% { transform: scaleX(1); opacity: 0.8; }
+    50% { transform: scaleX(0); opacity: 0.1; }
+}
+
+.section-title {
+    margin-bottom: 1.5rem;
+}
+
+.section-title h4 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+}
+
+.section-title p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.biomolecules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.bio-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    backdrop-filter: var(--glass-blur);
+    transition: var(--transition-smooth);
+}
+
+.bio-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    transition: var(--transition-smooth);
+}
+
+.card-carb::before { background: var(--color-carb); }
+.card-protein::before { background: var(--color-protein); }
+.card-nucleic::before { background: var(--color-nucleic); }
+.card-vitamin::before { background: var(--color-vitamin); }
+
+.bio-card:hover {
+    transform: translateY(-5px);
+    background-color: var(--bg-card-hover);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.card-carb:hover { 
+    border-color: var(--color-carb);
+    box-shadow: 0 10px 25px var(--color-carb-glow);
+}
+.card-protein:hover { 
+    border-color: var(--color-protein);
+    box-shadow: 0 10px 25px var(--color-protein-glow);
+}
+.card-nucleic:hover { 
+    border-color: var(--color-nucleic);
+    box-shadow: 0 10px 25px var(--color-nucleic-glow);
+}
+.card-vitamin:hover { 
+    border-color: var(--color-vitamin);
+    box-shadow: 0 10px 25px var(--color-vitamin-glow);
+}
+
+.bio-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: var(--transition-smooth);
+}
+
+.card-carb .bio-icon { background-color: rgba(245, 158, 11, 0.1); color: var(--color-carb); }
+.card-protein .bio-icon { background-color: rgba(6, 182, 212, 0.1); color: var(--color-protein); }
+.card-nucleic .bio-icon { background-color: rgba(168, 85, 247, 0.1); color: var(--color-nucleic); }
+.card-vitamin .bio-icon { background-color: rgba(16, 185, 129, 0.1); color: var(--color-vitamin); }
+
+.bio-card:hover .bio-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.bio-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.bio-card p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.view-more {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: var(--transition-smooth);
+    opacity: 0.8;
+}
+
+.bio-card:hover .view-more {
+    opacity: 1;
+    color: var(--color-neon);
+}
+
+.bio-card:hover .view-more i {
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   2. GLUCOSE LAB MODULE
+   ========================================================================== */
+.lab-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.lab-bench {
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+}
+
+.lab-header {
+    margin-bottom: 1.5rem;
+}
+
+.lab-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lab-header h3 i {
+    color: var(--color-carb);
+}
+
+.lab-header p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.lab-viewport {
+    flex-grow: 1;
+    background: radial-gradient(circle at center, rgba(17, 24, 39, 0.9), rgba(10, 15, 30, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    position: relative;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* Apparatus Styling */
+.apparatus-container {
+    height: 240px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.beaker {
+    position: relative;
+    width: 140px;
+    height: 160px;
+    border: 4px solid rgba(255, 255, 255, 0.4);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+}
+
+.beaker::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -8px;
+    right: -8px;
+    height: 6px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+}
+
+.water-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background-color: rgba(56, 189, 248, 0.25);
+    border-radius: 0 0 12px 12px;
+}
+
+.test-tube {
+    position: absolute;
+    width: 32px;
+    height: 180px;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    top: -40px;
+    background-color: rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    z-index: 3;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+.test-tube::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -4px;
+    right: -4px;
+    height: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 3px;
+}
+
+.test-tube-liquid {
+    width: 100%;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.15); /* Start clear */
+    border-radius: 0 0 12px 12px;
+    transition: background-color 0.8s ease, height 0.8s ease;
+    position: relative;
+}
+
+.precipitate {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0px;
+    background-color: #ef4444;
+    transition: height 1s ease;
+    border-radius: 0 0 12px 12px;
+    opacity: 0.8;
+}
+
+.tube-label {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 2px 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.burner {
+    position: absolute;
+    bottom: -15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+}
+
+.burner-stand {
+    width: 80px;
+    height: 35px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.flame {
+    width: 16px;
+    height: 28px;
+    background: linear-gradient(to top, #3b82f6 10%, #f97316 70%, #ef4444 100%);
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+    filter: blur(1px);
+    animation: flicker 0.15s infinite alternate;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.3s, transform 0.3s;
+    margin-bottom: -5px;
+}
+
+.flame.active {
+    opacity: 0.9;
+    transform: scale(1);
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-1deg); }
+    100% { transform: scale(1.05) rotate(1deg) skewX(2deg); }
+}
+
+/* Dropper Pipette Tool */
+.dropper {
+    position: absolute;
+    top: -20px;
+    right: 50px;
+    width: 12px;
+    height: 90px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 0 0 3px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.6s ease, top 0.6s ease;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.dropper.active {
+    opacity: 1;
+}
+
+.dropper-bulb {
+    width: 20px;
+    height: 25px;
+    background-color: #ef4444;
+    border-radius: 50% 50% 4px 4px;
+    margin-top: -20px;
+}
+
+.dropper-body {
+    width: 6px;
+    flex-grow: 1;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dropper-body::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background-color: var(--reagent-color, #fff);
+}
+
+.dropper-drop {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--reagent-color, #fff);
+    border-radius: 50%;
+    bottom: -6px;
+    opacity: 0;
+}
+
+@keyframes drip {
+    0% { top: 90px; opacity: 1; transform: scale(1); }
+    80% { opacity: 1; }
+    100% { top: 180px; opacity: 0; transform: scale(0.6); }
+}
+
+/* Reaction status text & equations styling */
+.reaction-status {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.status-indicator {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-text-main);
+    margin-bottom: 0.5rem;
+}
+
+.equation-display {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    padding: 0.6rem;
+    border-radius: 6px;
+    text-align: center;
+    overflow-x: auto;
+    font-size: 0.85rem;
+}
+
+/* Reagent selection rack styles */
+.reagent-card {
+    margin-bottom: 1.5rem;
+}
+
+.reagent-card h4, .deduction-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.help-text {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+}
+
+.reagent-rack {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+
+.reagent-bottle {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem 0.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.reagent-bottle:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+}
+
+.reagent-bottle.selected {
+    border-color: var(--color-carb);
+    background-color: rgba(245, 158, 11, 0.08);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+}
+
+.bottle-liquid {
+    width: 14px;
+    height: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 2px 2px 5px 5px;
+    position: relative;
+}
+
+.bottle-liquid::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+}
+
+.liquid-purple::after { background-color: #8b5cf6; }
+.liquid-clear::after { background-color: rgba(255, 255, 255, 0.3); }
+.liquid-orange::after { background-color: #f97316; }
+.liquid-yellow::after { background-color: #eab308; }
+
+.bottle-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text-main);
+    word-break: break-all;
+}
+
+/* Lab deductions styling */
+.deduction-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.deduction-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+.deduction-list li.unlocked {
+    border-color: rgba(16, 185, 129, 0.3);
+    background-color: rgba(16, 185, 129, 0.03);
+}
+
+.deduction-list li i {
+    font-size: 1.1rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-muted);
+}
+
+.deduction-list li.unlocked i {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-vitamin);
+}
+
+.deduction-list li div {
+    display: flex;
+    flex-direction: column;
+}
+
+.deduction-list li strong {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.deduction-list li.unlocked strong {
+    color: white;
+}
+
+.deduction-list li span {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+.deduction-list li.unlocked span {
+    color: var(--color-vitamin);
+    font-weight: 500;
+}
+
+.lab-controls {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   3. LINKAGE BUILDER MODULE
+   ========================================================================== */
+.linkage-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+}
+
+.linkage-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.linkage-controls h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+}
+
+.linkage-selectors {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.btn-linkage {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-linkage strong {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.btn-linkage span {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.btn-linkage:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: var(--border-hover);
+}
+
+.btn-linkage.active {
+    border-color: var(--color-nucleic);
+    background-color: rgba(168, 85, 247, 0.05);
+}
+
+.btn-linkage.active strong {
+    color: white;
+}
+
+.btn-linkage.active span {
+    color: var(--color-nucleic);
+}
+
+.linkage-info-box {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+.builder-board {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 520px;
+}
+
+.builder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+#builder-task-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: white;
+}
+
+.help-badge {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.assembly-arena {
+    flex-grow: 1;
+    background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95), rgba(9, 11, 20, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.molecules-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 680px;
+    position: relative;
+}
+
+.molecule-piece {
+    flex-grow: 1;
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.01);
+    transition: var(--transition-smooth);
+    position: relative;
+    z-index: 2;
+}
+
+.molecule-piece.success {
+    border-style: solid;
+    border-color: var(--color-vitamin);
+    background-color: rgba(16, 185, 129, 0.02);
+}
+
+.molecule-piece h5 {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Bond bridge */
+.bonding-bridge {
+    width: 140px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.water-elimination-zone {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px dashed rgba(56, 189, 248, 0.3);
+    background-color: rgba(56, 189, 248, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    animation: pulseBorder 2s infinite;
+}
+
+@keyframes pulseBorder {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.3); }
+    70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+.water-elimination-zone.active {
+    background-color: rgba(56, 189, 248, 0.2);
+    border-color: var(--color-neon);
+}
+
+.water-elimination-zone.evaporated {
+    animation: evaporate 1s forwards ease-in-out;
+}
+
+@keyframes evaporate {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: translateY(-30px) scale(1.1); opacity: 0.5; filter: blur(2px); }
+    100% { transform: translateY(-60px) scale(0.3); opacity: 0; filter: blur(5px); }
+}
+
+.droplet-icon {
+    font-size: 1.25rem;
+    color: var(--color-neon);
+}
+
+.h2o-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--color-neon);
+}
+
+.connector-line {
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.1);
+    top: 50%;
+    left: 0;
+    z-index: -1;
+    transition: var(--transition-smooth);
+}
+
+.connector-line.bonded {
+    background: linear-gradient(90deg, var(--color-protein), var(--color-nucleic));
+    box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+/* Atom node UI styling */
+.chemical-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.chemical-formula {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.atom-node {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    user-select: none;
+}
+
+.atom-node:hover {
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.atom-node.selected {
+    border-color: var(--color-neon);
+    background-color: rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    transform: scale(1.1);
+}
+
+.atom-group {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+}
+
+.atom-group:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.atom-group.selected {
+    border-color: var(--color-neon);
+    background-color: rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.linkage-label-bubble {
+    position: absolute;
+    background-color: var(--color-nucleic);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    top: -15px;
+    box-shadow: 0 4px 10px rgba(168, 85, 247, 0.4);
+}
+
+.builder-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+/* ==========================================================================
+   4. VITAMIN CLINIC MODULE
+   ========================================================================== */
+.clinic-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.consultation-room {
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+}
+
+.clinic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.clinic-title h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+}
+
+.clinic-title p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.clinic-shift {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 140px;
+}
+
+.clinic-shift span {
+    font-size: 0.8rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: white;
+}
+
+.shift-progress {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.shift-progress .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-vitamin), #34d399);
+    transition: width 0.4s ease;
+}
+
+.patient-zone {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* CSS Avatar */
+.patient-avatar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.patient-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #475569, #1e293b);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.patient-avatar .face {
+    width: 40px;
+    height: 40px;
+    position: relative;
+}
+
+.patient-avatar .eyes {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    position: absolute;
+    top: 12px;
+}
+
+.patient-avatar .eyes::before, .patient-avatar .eyes::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: #94a3b8;
+    border-radius: 50%;
+}
+
+.animate-blink::before, .animate-blink::after {
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+
+.patient-avatar .mouth {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 4px;
+    left: 12px;
+}
+
+.patient-avatar .mouth.sad {
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    bottom: 0px;
+}
+
+.patient-avatar .mouth.happy {
+    border-top-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    bottom: 6px;
+}
+
+.patient-id {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#patient-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+}
+
+.patient-age {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+.symptom-bubble {
+    flex-grow: 1;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 0 16px 16px 16px;
+    padding: 1.2rem;
+    position: relative;
+    min-height: 80px;
+}
+
+.quote-icon {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.05);
+}
+
+#symptom-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-text-main);
+    padding-left: 0.5rem;
+}
+
+/* Treatment step options */
+.treatment-board {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.treatment-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.step-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-muted);
+}
+
+.vitamin-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+    gap: 0.5rem;
+}
+
+.vit-opt-btn {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.6rem 0.2rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-align: center;
+}
+
+.vit-opt-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hover);
+    color: white;
+}
+
+.vit-opt-btn.selected {
+    border-color: var(--color-vitamin);
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-vitamin);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.food-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.food-opt-btn {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.food-opt-btn i {
+    font-size: 0.95rem;
+}
+
+.food-opt-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hover);
+    color: white;
+}
+
+.food-opt-btn.selected {
+    border-color: var(--color-vitamin);
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-vitamin);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.clinic-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+/* Clinic Reference Table */
+.clinic-clipboard h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.reference-scroll {
+    overflow-y: auto;
+    max-height: 400px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.vit-ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    text-align: left;
+}
+
+.vit-ref-table th, .vit-ref-table td {
+    padding: 0.75rem 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vit-ref-table th {
+    background-color: rgba(255, 255, 255, 0.05);
+    font-weight: 700;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.vit-ref-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.vit-ref-table td strong {
+    color: white;
+}
+
+/* ==========================================================================
+   5. SYLLABUS MODAL DIALOG
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: #111827;
+    border: 1px solid var(--border-hover);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 680px;
+    max-height: 80vh;
+    padding: 2.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-backdrop.open .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.modal-close:hover {
+    color: white;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-header-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+}
+
+.modal-subtitle {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.modal-body {
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #d1d5db;
+    padding-right: 0.5rem;
+}
+
+/* Modal Content Typography */
+.modal-body h4 {
+    font-family: var(--font-heading);
+    color: white;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid var(--color-protein);
+    padding-left: 0.5rem;
+}
+
+.modal-body p {
+    margin-bottom: 1rem;
+}
+
+.modal-body ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.modal-body li {
+    margin-bottom: 0.4rem;
+}
+
+.modal-body strong {
+    color: white;
+}
+
+.modal-body code {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-family: monospace;
+}
+
+.modal-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+}
+
+.modal-body th, .modal-body td {
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.modal-body th {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: white;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 80px;
+        padding: 2rem 0.5rem;
+        align-items: center;
+    }
+    
+    .logo-text, .sub-logo, .sidebar-footer, .nav-btn span {
+        display: none;
+    }
+    
+    .logo-area {
+        margin-bottom: 2rem;
+    }
+    
+    .nav-btn {
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        border-radius: 50%;
+    }
+    
+    .main-content {
+        margin-left: 80px;
+        padding: 1.5rem;
+    }
+    
+    .lab-grid, .clinic-grid, .linkage-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .lab-sidebar, .clinic-clipboard {
+        order: 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .hero-card {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+    }
+    
+    .dna-helix {
+        display: none;
+    }
+    
+    .reagent-rack {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .food-options {
+        grid-template-columns: 1fr;
+    }
+}

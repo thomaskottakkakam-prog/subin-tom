@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioQuest | Class 12 Biomolecules Hub</title>
+    <meta name="description" content="An interactive, gamified platform to master Class 12 Chemistry Biomolecules. Explore the Glucose Lab, build peptide bonds, and diagnose vitamin deficiencies.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering chemical equations elegantly -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Molecular Grid & Glow Elements -->
+    <div class="molecular-bg" id="molecular-bg"></div>
+    <div class="glow-bg glow-carb"></div>
+    <div class="glow-bg glow-protein"></div>
+    <div class="glow-bg glow-nucleic"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-dna pulse-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Bio<span>Quest</span></h1>
+                    <span class="sub-logo">Class 12 Chemistry Lab</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <i class="fa-solid fa-cubes"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="glucose-lab">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Glucose Lab</span>
+                </button>
+                <button class="nav-btn" data-tab="linkage-builder">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Linkage Builder</span>
+                </button>
+                <button class="nav-btn" data-tab="vitamin-clinic">
+                    <i class="fa-solid fa-house-medical"></i>
+                    <span>Vitamin Clinic</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Curriculum: CBSE / JEE / NEET</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h2 id="page-title">Welcome to BioQuest</h2>
+                    <p id="page-desc">Explore carbohydrates, proteins, nucleic acids, and vitamins through interactive experiments.</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-badge">
+                        <i class="fa-solid fa-award text-gold"></i>
+                        <span>Rank: <strong id="user-rank">Novice</strong></span>
+                    </div>
+                    <div class="stat-badge score-display">
+                        <i class="fa-solid fa-circle-nodes text-neon"></i>
+                        <span>XP: <strong id="user-score">0</strong></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Toast Notifications Container -->
+            <div id="toast-container" class="toast-container"></div>
+
+            <!-- Tab Content Sections -->
+            <div class="content-wrapper">
+                
+                <!-- 1. DASHBOARD TAB -->
+                <section id="dashboard" class="tab-content active">
+                    <!-- Hero Card -->
+                    <div class="card hero-card">
+                        <div class="hero-content">
+                            <h3>Unraveling the Molecules of Life</h3>
+                            <p>Biomolecules are complex organic compounds which form the basis of life—they build up living organisms and regulate their growth and maintenance. Master the structures, linkages, and pathways that drive biochemistry!</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary start-btn" data-target="glucose-lab">
+                                    Enter Virtual Lab <i class="fa-solid fa-flask"></i>
+                                </button>
+                                <button class="btn btn-secondary start-btn" data-target="vitamin-clinic">
+                                    Play Vitamin Clinic <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="dna-helix">
+                                <div class="strand s1"></div>
+                                <div class="strand s2"></div>
+                                <div class="bar b1"></div>
+                                <div class="bar b2"></div>
+                                <div class="bar b3"></div>
+                                <div class="bar b4"></div>
+                                <div class="bar b5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Curriculum Grid -->
+                    <div class="section-title">
+                        <h4>Explore the Biomolecule Classes</h4>
+                        <p>Click on any card to read essential syllabus facts and chemical concepts.</p>
+                    </div>
+
+                    <div class="biomolecules-grid">
+                        <!-- Carbohydrates Card -->
+                        <div class="bio-card card-carb" data-bio="carbs">
+                            <div class="card-glow"></div>
+                            <div class="bio-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <h3>Carbohydrates</h3>
+                            <p>Optically active polyhydroxy aldehydes or ketones. Fuel sources and structural foundations.</p>
+                            <span class="view-more">View Syllabus Summary <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+
+                        <!-- Proteins Card -->
+                        <div class="bio-card card-protein" data-bio="proteins">
+                            <div class="card-glow"></div>
+                            <div class="bio-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                            <h3>Proteins</h3>
+                            <p>Polymers of &alpha;-amino acids linked by peptide bonds. Building blocks of tissues.</p>
+                            <span class="view-more">View Syllabus Summary <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+
+                        <!-- Nucleic Acids Card -->
+                        <div class="bio-card card-nucleic" data-bio="nucleic">
+                            <div class="card-glow"></div>
+                            <div class="bio-icon"><i class="fa-solid fa-dna"></i></div>
+                            <h3>Nucleic Acids</h3>
+                            <p>Polynucleotides (DNA & RNA) that store and transfer genetic blueprint instructions.</p>
+                            <span class="view-more">View Syllabus Summary <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+
+                        <!-- Vitamins Card -->
+                        <div class="bio-card card-vitamin" data-bio="vitamins">
+                            <div class="card-glow"></div>
+                            <div class="bio-icon"><i class="fa-solid fa-capsules"></i></div>
+                            <h3>Vitamins</h3>
+                            <p>Organic compounds required in small amounts for specific biological functions.</p>
+                            <span class="view-more">View Syllabus Summary <i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. GLUCOSE LAB TAB -->
+                <section id="glucose-lab" class="tab-content">
+                    <div class="lab-grid">
+                        <!-- Workbench -->
+                        <div class="card lab-bench">
+                            <div class="lab-header">
+                                <h3><i class="fa-solid fa-vial"></i> Glucose Structure Elucidation Lab</h3>
+                                <p>Perform chemical tests on D-Glucose to discover its molecular structure piece by piece.</p>
+                            </div>
+                            
+                            <div class="lab-viewport">
+                                <!-- Test Tube Heating Stand / Apparatus -->
+                                <div class="apparatus-container">
+                                    <div class="burner">
+                                        <div class="flame" id="burner-flame"></div>
+                                        <div class="burner-stand"></div>
+                                    </div>
+                                    <div class="beaker">
+                                        <div class="water-liquid"></div>
+                                        <div class="test-tube" id="lab-test-tube">
+                                            <div class="test-tube-liquid" id="tube-liquid"></div>
+                                            <div class="precipitate" id="precipitate-layer"></div>
+                                            <div class="tube-label">Glucose</div>
+                                        </div>
+                                    </div>
+                                    <div class="dropper" id="dropper">
+                                        <div class="dropper-bulb"></div>
+                                        <div class="dropper-body"></div>
+                                        <div class="dropper-drop" id="dropper-drop"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Reaction Logs -->
+                                <div class="reaction-status">
+                                    <div class="status-indicator" id="lab-status-text">Select a reagent from the rack to start testing.</div>
+                                    <div class="equation-display" id="equation-box">
+                                        <!-- Chemical equations rendered here -->
+                                        \[ C_6H_{12}O_6 \xrightarrow{\text{Reagent}} \text{???} \]
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Laboratory Controls -->
+                            <div class="lab-controls">
+                                <button class="btn btn-secondary" id="btn-heat-tube" disabled><i class="fa-solid fa-fire"></i> Heat Mixture</button>
+                                <button class="btn btn-secondary" id="btn-stir-tube" disabled><i class="fa-solid fa-rotate"></i> Stir Reagent</button>
+                                <button class="btn btn-danger" id="btn-reset-lab"><i class="fa-solid fa-trash-can"></i> Reset Lab</button>
+                            </div>
+                        </div>
+
+                        <!-- Reagent Rack & Deductions -->
+                        <div class="lab-sidebar">
+                            <!-- Reagent Selection -->
+                            <div class="card reagent-card">
+                                <h4>Reagent Shelf</h4>
+                                <p class="help-text">Click a reagent to fill the dropper.</p>
+                                <div class="reagent-rack">
+                                    <button class="reagent-bottle" data-reagent="hi">
+                                        <div class="bottle-liquid liquid-purple"></div>
+                                        <span class="bottle-label">Conc. HI</span>
+                                    </button>
+                                    <button class="reagent-bottle" data-reagent="nh2oh">
+                                        <div class="bottle-liquid liquid-clear"></div>
+                                        <span class="bottle-label">NH₂OH</span>
+                                    </button>
+                                    <button class="reagent-bottle" data-reagent="br2">
+                                        <div class="bottle-liquid liquid-orange"></div>
+                                        <span class="bottle-label">Br₂ Water</span>
+                                    </button>
+                                    <button class="reagent-bottle" data-reagent="acetic">
+                                        <div class="bottle-liquid liquid-clear"></div>
+                                        <span class="bottle-label">Ac₂O</span>
+                                    </button>
+                                    <button class="reagent-bottle" data-reagent="hno3">
+                                        <div class="bottle-liquid liquid-yellow"></div>
+                                        <span class="bottle-label">Conc. HNO₃</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Structure Deductions (Active progress tracker) -->
+                            <div class="card deduction-card">
+                                <h4>Glucose Structure Map</h4>
+                                <p class="help-text">Perform chemical tests to unlock structure deductions.</p>
+                                <ul class="deduction-list">
+                                    <li id="deduct-chain" class="locked">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <div>
+                                            <strong>Straight 6-Carbon Chain</strong>
+                                            <span>Locked: Requires HI reduction test.</span>
+                                        </div>
+                                    </li>
+                                    <li id="deduct-carbonyl" class="locked">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <div>
+                                            <strong>Carbonyl Group (&gt;C=O)</strong>
+                                            <span>Locked: Requires Hydroxylamine test.</span>
+                                        </div>
+                                    </li>
+                                    <li id="deduct-aldehyde" class="locked">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <div>
+                                            <strong>Aldehyde Functional Group</strong>
+                                            <span>Locked: Requires Bromine Water oxidation.</span>
+                                        </div>
+                                    </li>
+                                    <li id="deduct-hydroxyls" class="locked">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <div>
+                                            <strong>Five Hydroxyl Groups (-OH)</strong>
+                                            <span>Locked: Requires Acetylation test.</span>
+                                        </div>
+                                    </li>
+                                    <li id="deduct-primary-alcohol" class="locked">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <div>
+                                            <strong>1° Alcohol Group (-CH₂OH)</strong>
+                                            <span>Locked: Requires Nitric Acid oxidation.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. LINKAGE BUILDER TAB -->
+                <section id="linkage-builder" class="tab-content">
+                    <div class="linkage-layout">
+                        <!-- Left Panel: Instructions and Linkage Choices -->
+                        <div class="card linkage-controls">
+                            <h3><i class="fa-solid fa-circle-nodes"></i> Macromolecule Linker</h3>
+                            <p>Build biological polymers by coupling their subunits. Select a linkage below to start building.</p>
+                            
+                            <div class="linkage-selectors">
+                                <button class="btn-linkage active" data-level="peptide">
+                                    <strong>Peptide Bond</strong>
+                                    <span>Amino Acid + Amino Acid</span>
+                                </button>
+                                <button class="btn-linkage" data-level="glycosidic">
+                                    <strong>Glycosidic Linkage</strong>
+                                    <span>Monosaccharide + Monosaccharide</span>
+                                </button>
+                                <button class="btn-linkage" data-level="phospho">
+                                    <strong>Phosphodiester Linkage</strong>
+                                    <span>Nucleotide + Nucleotide</span>
+                                </button>
+                            </div>
+
+                            <div class="linkage-info-box" id="linkage-desc">
+                                <!-- Dynamic explanation text -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Interactive Molecule Builder Board -->
+                        <div class="card builder-board">
+                            <div class="builder-header">
+                                <span id="builder-task-title">Build a Peptide Linkage</span>
+                                <span class="help-badge"><i class="fa-solid fa-circle-question"></i> Select reactive groups to eliminate H₂O</span>
+                            </div>
+
+                            <!-- Assembly Arena -->
+                            <div class="assembly-arena" id="assembly-arena">
+                                <!-- Interactive molecules will be loaded here dynamically -->
+                                <div class="molecules-container">
+                                    <!-- Molecule 1 -->
+                                    <div class="molecule-piece" id="mol-left"></div>
+                                    
+                                    <!-- Bond indicator or center zone -->
+                                    <div class="bonding-bridge">
+                                        <div class="water-elimination-zone" id="h2o-zone">
+                                            <i class="fa-solid fa-droplet droplet-icon"></i>
+                                            <span class="h2o-label">H₂O</span>
+                                        </div>
+                                        <div class="connector-line" id="bond-connector"></div>
+                                    </div>
+
+                                    <!-- Molecule 2 -->
+                                    <div class="molecule-piece" id="mol-right"></div>
+                                </div>
+                            </div>
+
+                            <!-- Play Controls -->
+                            <div class="builder-actions">
+                                <button class="btn btn-secondary" id="btn-reset-builder"><i class="fa-solid fa-arrow-rotate-left"></i> Reset Molecules</button>
+                                <button class="btn btn-primary" id="btn-bond-molecules" disabled>
+                                    Eliminate H₂O & Bond <i class="fa-solid fa-circle-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. VITAMIN CLINIC TAB -->
+                <section id="vitamin-clinic" class="tab-content">
+                    <div class="clinic-grid">
+                        <!-- Consultation Room -->
+                        <div class="card consultation-room">
+                            <div class="clinic-header">
+                                <div class="clinic-title">
+                                    <h3><i class="fa-solid fa-kit-medical"></i> Vitamin Diagnostic Clinic</h3>
+                                    <p>Examine patient symptoms, identify their vitamin deficiency, and recommend food therapy.</p>
+                                </div>
+                                <div class="clinic-shift">
+                                    <span>Patients Cured: <strong id="clinic-cured">0</strong>/5</span>
+                                    <div class="shift-progress"><div class="progress-bar" id="shift-bar" style="width: 0%"></div></div>
+                                </div>
+                            </div>
+
+                            <!-- Patient Card Area -->
+                            <div class="patient-zone" id="patient-zone">
+                                <div class="patient-avatar-wrapper">
+                                    <div class="patient-avatar" id="patient-avatar">
+                                        <!-- Animated avatar face based on disease state -->
+                                        <div class="face">
+                                            <div class="eyes animate-blink"></div>
+                                            <div class="mouth sad"></div>
+                                        </div>
+                                    </div>
+                                    <div class="patient-id">
+                                        <span id="patient-name">Patient 104</span>
+                                        <span class="patient-age" id="patient-age">Age: 24</span>
+                                    </div>
+                                </div>
+
+                                <div class="symptom-bubble">
+                                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                                    <p id="symptom-text">Loading patient file...</p>
+                                </div>
+                            </div>
+
+                            <!-- Treatment Choices -->
+                            <div class="treatment-board">
+                                <!-- Step 1: Diagnose Vitamin -->
+                                <div class="treatment-step">
+                                    <label class="step-label">Step 1: Select Deficient Vitamin</label>
+                                    <div class="vitamin-options" id="vitamin-options">
+                                        <!-- Vit buttons A, B1, B2, C, D, K, etc. -->
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Prescribe Diet -->
+                                <div class="treatment-step">
+                                    <label class="step-label">Step 2: Recommended Food Source</label>
+                                    <div class="food-options" id="food-options">
+                                        <!-- Food source buttons: Citrus, Egg yolk, Carrot, Milk, Yeast, Green Veggies, fish oil -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action -->
+                            <div class="clinic-actions">
+                                <button class="btn btn-primary" id="btn-submit-treatment" disabled>
+                                    Submit Medical Treatment <i class="fa-solid fa-hand-holding-medical"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Clinic Case Studies / Reference Clipboard -->
+                        <div class="card clinic-clipboard">
+                            <h4>Medical Reference Clipboard</h4>
+                            <p class="help-text">Class 12 syllabus guide on vitamin functions and chemical names.</p>
+                            <div class="reference-scroll">
+                                <table class="vit-ref-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Vitamin (Chem Name)</th>
+                                            <th>Solubility</th>
+                                            <th>Deficiency Disease</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Vitamin A</strong> (Retinol)</td>
+                                            <td>Fat Soluble</td>
+                                            <td>Night Blindness, Xerophthalmia</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin B₁</strong> (Thiamine)</td>
+                                            <td>Water Soluble</td>
+                                            <td>Beriberi (muscle weakness)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin B₂</strong> (Riboflavin)</td>
+                                            <td>Water Soluble</td>
+                                            <td>Cheilosis (cracked mouth corners)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin B₆</strong> (Pyridoxine)</td>
+                                            <td>Water Soluble</td>
+                                            <td>Convulsions</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin B₁₂</strong> (Cobalamin)</td>
+                                            <td>Water Soluble</td>
+                                            <td>Pernicious Anaemia (RBC deficiency)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin C</strong> (Ascorbic Acid)</td>
+                                            <td>Water Soluble</td>
+                                            <td>Scurvy (bleeding gums)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin D</strong> (Calciferol)</td>
+                                            <td>Fat Soluble</td>
+                                            <td>Rickets (bent bones in kids)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin E</strong> (Tocopherol)</td>
+                                            <td>Fat Soluble</td>
+                                            <td>Increased fragility of RBCs & muscular weakness</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Vitamin K</strong> (Phylloquinone)</td>
+                                            <td>Fat Soluble</td>
+                                            <td>Increased blood clotting time</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Syllabus Details Modal Dialog -->
+    <div class="modal-backdrop" id="bio-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <i class="fa-solid fa-wheat-awn modal-header-icon" id="modal-icon"></i>
+                <div>
+                    <h3 id="modal-title">Carbohydrates</h3>
+                    <span class="modal-subtitle">Class 12 NCERT Quick Revision Guide</span>
+                </div>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic markdown-like content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Local JS -->
+    <script src="app.js"></script>
+</body>
+</html>
